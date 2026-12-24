@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyCast: a real-time weather dashboard with current conditions, a 5-day forecast, and location-based weather." />
+  <title>SkyCast · Weather Dashboard</title>
+
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Logic: "defer" downloads the script in parallel and runs it after the HTML is parsed -->
+  <script src="script.js" defer></script>
+</head>
+
+<body data-theme="default">
+  <noscript>
+    <p class="noscript-note">This dashboard needs JavaScript to fetch live weather data.</p>
+  </noscript>
+
+  <!-- Decorative animated background blobs (purely visual) -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <div class="app-container">
+
+    <!-- ===== HEADER: brand, search bar, actions ===== -->
+    <header class="site-header card">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⛅</span>
+        <div>
+          <h1>SkyCast</h1>
+          <p class="tagline">Real-time weather dashboard</p>
+        </div>
+      </div>
+
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label for="city-input" class="sr-only">Search for a city</label>
+        <input
+          type="text"
+          id="city-input"
+          name="city"
+          placeholder="Search a city, e.g. London, UK"
+          maxlength="80"
+        />
+        <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button type="button" id="location-btn" class="btn btn-secondary">📍 Use My Location</button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn active" data-unit="metric" aria-pressed="true">°C</button>
+          <button type="button" class="unit-btn" data-unit="imperial" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Feedback messages (errors, hints, API key warnings) -->
+    <div id="message" class="message hidden" role="alert"></div>
+
+    <main class="dashboard">
+
+      <!-- ===== WELCOME STATE (shown before any search) ===== -->
+      <section id="welcome-state" class="card welcome-card">
+        <div class="welcome-icon" aria-hidden="true">🌍</div>
+        <h2>Welcome to SkyCast</h2>
+        <p>Search for any city above, or tap <strong>Use My Location</strong> to see the weather where you are.</p>
+        <div class="chip-list" aria-label="Popular cities">
+          <button type="button" class="chip" data-city="London">London</button>
+          <button type="button" class="chip" data-city="Tokyo">Tokyo</button>
+          <button type="button" class="chip" data-city="New York">New York</button>
+          <button type="button" class="chip" data-city="Paris">Paris</button>
+          <button type="button" class="chip" data-city="Sydney">Sydney</button>
+        </div>
+      </section>
+
+      <!-- ===== CURRENT WEATHER (hero card) ===== -->
+      <section id="current-section" class="card current-card hidden" aria-label="Current weather">
+        <div class="current-left">
+          <h2 id="city-name" class="city-name">--</h2>
+          <p id="country-name" class="country-name">--</p>
+          <p id="date-time" class="date-time">--</p>
+
+          <div class="temp-wrapper">
+            <img id="weather-icon" class="weather-icon" width="120" height="120" alt="Current weather icon" />
+            <div>
+              <p id="temperature" class="temperature">--</p>
+              <p id="condition" class="condition">--</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="current-right">
+          <div class="stat">
+            <span>Feels like</span>
+            <strong id="feels-like">--</strong>
+          </div>
+          <div class="stat">
+            <span>High</span>
+            <strong id="temp-max">--</strong>
+          </div>
+          <div class="stat">
+            <span>Low</span>
+            <strong id="temp-min">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WEATHER DETAILS (cards) ===== -->
+      <section id="details-section" class="hidden" aria-labelledby="details-heading">
+        <h2 id="details-heading" class="section-title">Weather Details</h2>
+        <div id="details-grid" class="details-grid"></div>
+      </section>
+
+      <!-- ===== 5-DAY FORECAST ===== -->
+      <section id="forecast-section" class="hidden" aria-labelledby="forecast-heading">
+        <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER: API attribution ===== -->
+    <footer class="site-footer">
+      <p>
+        Weather data provided by
+        <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>.
+        Built with HTML, CSS &amp; Vanilla JavaScript.
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===== LOADING OVERLAY ===== -->
+  <div id="loader" class="loader-overlay hidden" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="loader-text">Fetching weather data…</p>
+  </div>
+</body>
+</html>
